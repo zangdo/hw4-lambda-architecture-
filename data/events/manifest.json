@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-11-22T19:06:43.055594+00:00",
+  "dataset": {
+    "file": "events.parquet",
+    "bytes": 838245,
+    "sha256": "cb0956f47128674d1ba96f7bf5af511f4826370a181eebc37170f26885530acc",
+    "rows": 60000
+  },
+  "source": {
+    "month": "2024-01",
+    "parquet": {
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+      "file": "yellow_tripdata_2024-01.parquet",
+      "bytes": 49961641,
+      "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+      "downloaded_at": null,
+      "cached": true
+    },
+    "zone_lookup": {
+      "url": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv",
+      "file": "taxi_zone_lookup.csv",
+      "bytes": 12331,
+      "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+      "downloaded_at": null,
+      "cached": true
+    }
+  },
+  "cleaning": {
+    "rules": [
+      "tpep_pickup_datetime thuộc tháng dữ liệu (America/New_York)",
+      "fare_amount > 0",
+      "tpep_dropoff_datetime > tpep_pickup_datetime",
+      "PULocationID có trong taxi_zone_lookup.csv"
+    ],
+    "rows_raw": 2964624,
+    "rows_after_filter": 2925483,
+    "rows_in_month": 2925466,
+    "rows_sampled": 60000,
+    "sampling": {
+      "method": "random.sample",
+      "seed": 42
+    },
+    "category_column": "Borough của PULocationID",
+    "amount_cents": "round(fare_amount * 100)"
+  },
+  "categories": {
+    "Manhattan": 53650,
+    "Queens": 5407,
+    "Brooklyn": 527,
+    "Unknown": 253,
+    "Bronx": 157,
+    "EWR": 6
+  },
+  "event_time_range": {
+    "min": "2024-01-01T05:06:03.000+00:00",
+    "max": "2024-02-01T04:59:23.000+00:00"
+  }
+}

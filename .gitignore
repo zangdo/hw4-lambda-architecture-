@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Biến môi trường cục bộ
+.env
+
+# Dữ liệu sinh ra trong lúc chạy (dataset gốc được tải lại bằng `hw4 collect`)
+data/raw/
+data/checkpoints/
+data/events/source/
+data/logs/
+data/runs_old/
+*.part
+
+# Kết quả các lần chạy cũ (giữ metrics/ của lần nộp bài)
+metrics/old_laptop/
